@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏥 مندوب صحي - أدوات طبية وسلامة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* كل الـ CSS هنا */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
+            color: #2c5530;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* القائمة العلوية */
+        .navbar {
+            background: linear-gradient(90deg, #28a745, #20c997);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo h2 {
+            color: white;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-icon img {
+            width: 30px;
+            height: 30px;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(40,167,69,0.8), rgba(32,201,151,0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #fff, #f8f9fa);
+            color: #28a745;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* المنتجات */
+        .products {
+            padding: 100px 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #2c5530;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .product-importance {
+            background: linear-gradient(90deg, #d4edda, #c3e6cb);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #155724;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+        }
+
+        /* صفحة الأدمن */
+        .admin-page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        .admin-container {
+            display: flex;
+            background: #f8f9fa;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #28a745, #20c997);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+            z-index: 999;
+        }
+
+        .sidebar h2 {
+            padding: 0 2rem 2rem;
+        }
+
+        .sidebar nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            transition: all 0.3s;
+        }
+
+        .sidebar nav a:hover, .sidebar nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-right: 250px;
+            padding: 2rem;
+        }
+
+        .admin-section {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        /* النوافذ المنبثقة */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #dc3545;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-total {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .add-product-form input,
+        .add-product-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .add-product-form button {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+        }
+
+        /* إشعارات */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            z-index: 3000;
+            font-weight: bold;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- القائمة العلوية -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>🏥 مندوب صحي</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a onclick="showPage('main')">الرئيسية</a></li>
+                <li><a onclick="showPage('products')">المنتجات</a></li>
+                <li><a onclick="showPage('admin')">🔐 لوحة الأدمن</a></li>
+            </ul>
+            <div class="cart-icon">
+                <span id="cart-count">0</span>
+                <a onclick="showCartModal()"><img src="https://img.icons8.com/ios/50/ffffff/shopping-cart--v1.png" alt="سلة"></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="main-page" class="main-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>أجود الأدوات الطبية والصحية</h1>
+                <p>كل ما تحتاجه للرعاية الصحية في مكان واحد</p>
+                <button class="cta-btn" onclick="scrollToProducts()">تسوق الآن</button>
+            </div>
+        </section>
+
+        <!-- المنتجات -->
+        <section id="products" class="products">
+            <div class="container">
+                <h2 class="section-title">منتجاتنا</h2>
+                <div id="products-container" class="products-grid">
+                    <!-- المنتجات هتتحمل هنا -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحة الأدمن -->
+    <div id="admin-page" class="admin-page">
+        <aside class="sidebar">
+            <h2>🔐 لوحة التحكم</h2>
+            <nav>
+                <a onclick="showAdminSection('dashboard')" class="active">📊 لوحة التحكم</a>
+                <a onclick="showAdminSection('products')">📦 إدارة المنتجات</a>
+                <a onclick="showAdminSection('orders')">📋 الطلبات</a>
+                <a onclick="showAdminSection('amazon')">🛒 ربط أمازون</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <!-- Dashboard -->
+            <section id="dashboard" class="admin-section active">
+                <h1>مرحباً بك في لوحة التحكم</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="total-orders">0</h3>
+                        <p>الطلبات الجديدة</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-products">5</h3>
+                        <p>إجمالي المنتجات</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- إدارة المنتجات -->
+            <section id="products" class="admin-section">
+                <h2>➕ إضافة منتج جديد</h2>
+                <form class="add-product-form" onsubmit="addProduct(event)">
+                    <input type="text" id="product-title" placeholder="اسم المنتج" required>
+                    <input type="number" id="product-price" placeholder="السعر بالريال" required>
+                    <textarea id="product-importance" placeholder="أهمية المنتج (وصف مفصل)" required></textarea>
+                    <input type="url" id="product-image" placeholder="رابط صورة المنتج (اختياري)">
+                    <button type="submit">إضافة المنتج</button>
+                </form>
+                <h3 style="margin-top:2rem;">المنتجات الحالية:</h3>
+                <div id="admin-products-list"></div>
+            </section>
+
+            <!-- الطلبات -->
+            <section id="orders" class="admin-section">
+                <h2>📋 الطلبات الواردة</h2>
+                <div id="admin-orders-list"></div>
+            </section>
+
+            <!-- أمازون -->
+            <section id="amazon" class="admin-section">
+                <h2>🛒 ربط أمازون Affiliate</h2>
+                <div style="background:#e8f5e8;padding:2rem;border-radius:15px;">
+                    <p><strong>1️⃣</strong> أدخل رابط Amazon Affiliate الخاص بك:</p>
+                    <input type="text" id="amazon-affiliate-url" placeholder="https://amazon.com/dp/..." style="width:100%;padding:1rem;margin:1rem 0;border-radius:10px;border:2px solid #28a745;">
+                    <button onclick="saveAmazonLink()" style="background:#28a745;color:white;padding:1rem 2rem;border:none;border-radius:10px;cursor:pointer;">💾 حفظ الرابط</button>
+                    <p style="margin-top:2rem;"><strong>2️⃣</strong> عند الموافقة على الطلب، سيتم إرسال رابط أمازون للعميل تلقائياً</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- سلة الشراء -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideCartModal()">&times;</span>
+            <h2>🛒 سلة الشراء</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <h3>الإجمالي: <span id="total-price">0</span> ريال</h3>
+                <button id="checkout-btn" class="checkout-btn" onclick="processOrder()">✅ تأكيد الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تأكيد الطلب -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideOrderModal()">&times;</span>
+            <h2>✅ طلبك قيد المراجعة</h2>
+            <p>تم إرسال طلبك للإدارة وسيتم التواصل معك خلال 24 ساعة</p>
+            <div id="order-details" style="background:#d4edda;padding:1.5rem;border-radius:10px;margin-top:1rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المنتجات الأساسية
+        let products = [
+            {
+                id: 1,
+                title: "جهاز قياس الضغط الرقمي",
+                price: 250,
+                image: "https://images.unsplash.com/photo-1586956153234-6f494330e544?w=400&h=250&fit=crop",
+                importance: "📈 يساعد في متابعة ضغط الدم يومياً، يقلل مخاطر الأمراض القلبية بنسبة 40%، مثالي لكبار السن"
+            },
+            {
+                id: 2,
+                title: "حرارة إلكترونية دقيقة",
+                price: 85,
+                image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=250&fit=crop",
+                importance: "🌡️ قياس دقيق خلال 10 ثوان، مثالي للأطفال والرضع، ينبه للحميات مبكراً"
+            },
+            {
+                id: 3,
+                title: "أكسجين متر محمول",
+                price: 180,
+                image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&h=250&fit=crop",
+                importance: "🫁 يقيس نسبة الأكسجين في الدم، ضروري لمرضى الربو والكورونا، شاشة OLED واضحة"
+            },
+            {
+                id: 4,
+                title: "جهاز قياس السكر",
+                price: 120,
+                image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=250&fit=crop",
+                importance: "💉 نتائج خلال 5 ثوان، ذاكرة 1000 قراءة، مثالي لمرضى السكري من النوع الثاني"
+            },
+            {
+                id: 5,
+                title: "كرسي طبي متحرك",
+                price: 850,
+                image: "https://images.unsplash.com/photo-1588880324458-6d6d4a4e8f4a?w=400&h=250&fit=crop",
+                importance: "♿ يدعم وزن 120 كجم، عجلات 360 درجة، مثالي للمسنين ومرضى التهاب المفاصل"
+            }
+        ];
+
+        let cart = [];
+        let currentPage = 'main';
+
+        // تحميل البيانات من localStorage
+        function loadData() {
+            const savedProducts = localStorage.getItem('products');
+            if (savedProducts) products = JSON.parse(savedProducts);
+            
+            const savedOrders = localStorage.getItem('pendingOrders') || '[]';
+            const orders = JSON.parse(savedOrders);
+            
+            document.getElementById('total-orders').textContent = orders.length;
+            document.getElementById('total-products').textContent = products.length;
+            
+            loadProducts();
+            loadAdminOrders();
+            loadAdminProducts();
+            updateCartUI();
+        }
+
+        // عرض الصفحات
+        function showPage(page) {
+            document.getElementById('main-page').style.display = page === 'main' ? 'block' : 'none';
+            document.getElementById('admin-page').style.display = page === 'admin' ? 'block' : 'none';
+            currentPage = page;
+        }
+
+        // عرض أقسام الأدمن
+        function showAdminSection(section) {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+            
+            document.getElementById(section).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // تحميل المنتجات
+        function loadProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = products.map(product => `
+                <div class="product-card" data-id="${product.id}">
+                    <img src="${product.image}" alt="${product.title}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <div class="product-price">${product.price} ريال</div>
+                        <div class="product-importance">
+                            <strong>📋 أهمية الجهاز:</strong><br>${product.importance}
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            ➕ إضافة للسلة
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // إضافة للسلة
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartUI();
+            showNotification('✅ تم إضافة المنتج للسلة');
+        }
+
+        // تحديث عداد السلة
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // عرض إشعار
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // سلة الشراء
+        function showCartModal() {
+            const cartItems = document.getElementById('cart-items');
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartItems.innerHTML = cart.length ? cart.map(item => `
+                <div class="cart-item">
+                    <div>
+                        <strong>${item.title}</strong><br>
+                        <small>${item.price} ريال × ${item.quantity} = ${item.price * item.quantity} ريال</small>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" style="background:#dc3545;color:white;border:none;padding:0.5rem;border-radius:5px;cursor:pointer;">❌</button>
+                </div>
+            `).join('') : '<p>السلة فارغة</p>';
+            
+            document.getElementById('total-price').textContent = totalPrice;
+            document.getElementById('cart-modal').style.display = 'block';
+        }
+
+        function hideCartModal() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            showCartModal();
+        }
+
+        // معالجة الطلب
+        function processOrder() {
+            if (cart.length === 0) {
+                showNotification('❌ السلة فارغة!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderDetails = cart.map(item => 
+                `${item.title} × ${item.quantity}`
+            ).join('\n');
+            
+            const order = {
+                id: Date.now(),
+                items: cart,
+                total: total,
+                timestamp: new Date().toLocaleString('ar-SA'),
+                details: orderDetails,
+                status: 'pending'
+            };
+            
+            // حفظ الطلب للأدمن
+            const orders = JSON.parse(localStorage.getItem('pendingOrders') || '[]');
+            orders.push(order);
+            localStorage.setItem('pendingOrders', JSON.stringify(orders));
+            
+            // عرض تفاصيل الطلب
+            document.getElementById('order-details').innerHTML = `
+                <div>
+                    <strong>📦 المنتجات المطلوبة:</strong><br><br>
+                    ${order.details.replace(/\n/g, '<br>')}<br><br>
+                    <strong>💰 الإجمالي: ${total} ريال</strong><br><br>
+                    <small>⏰ ${order.timestamp}</small>
+                </div>
+            `;
+            
+            cart = [];
+            updateCartUI();
+            hideCartModal();
+            document.getElementById('order-modal').style.display = 'block';
+            loadData(); // تحديث إحصائيات الأدمن
+        }
+
+        function hideOrderModal() {
+            document.getElementById('order-modal').style.display = 'none';
+        }
+
+        // إدارة المنتجات
+        function addProduct(event) {
+            event.preventDefault();
+            const title = document.getElementById('product-title').value;
+            const price = parseFloat(document.getElementById('product-price').value);
+            const importance = document.getElementById('product-importance').value;
+            const image = document.getElementById('product-image').value || 'https://images.unsplash.com/photo-1586956153234-6f494330e544?w=400&h=250&fit=crop';
+            
+            const newProduct = {
+                id: Date.now(),
+                title,
+                price,
+                image,
+                importance
+            };
+            
+            products.push(newProduct);
+            localStorage.setItem('products', JSON.stringify(products));
+            
+            loadProducts();
+            loadAdminProducts();
+            document.getElementById('total-products').textContent = products.length;
+            
+            showNotification('✅ تم إضافة المنتج بنجاح!');
+            event.target.reset();
+        }
+
+        function loadAdminProducts() {
+            const container = document.getElementById('admin-products-list');
+            container.innerHTML = products.map(product => `
+                <div style="background:#f8f9fa;padding:1.5rem;margin:1rem 0;border-radius:10px;border-left:4px solid #28a745;">
+                    <h4 style="color:#2c5530;">${product.title}</h4>
+                    <p><strong>💰 ${product.price} ريال</strong></p>
+                    <small>${product.importance}</small><br><br>
+                    <button onclick="deleteProduct(${product.id})" style="background:#dc3545;color:white;border:none;padding:0.5rem 1rem;border-radius:5px;cursor:pointer;font-size:0.9rem;">🗑️ حذف</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('هل تريد حذف هذا المنتج؟')) {
+                products = products.filter(p => p.id !== productId);
+                localStorage.setItem('products', JSON.stringify(products));
+                loadProducts();
+                loadAdminProducts();
+                document.getElementById('total-products').textContent = products.length;
+                showNotification('✅ تم حذف المنتج');
+            }
+        }
+
+        // تحميل الطلبات في الأدمن
+        function loadAdminOrders() {
+            const orders = JSON.parse(localStorage.getItem('pendingOrders') || '[]');
+            const container = document.getElementById('admin-orders-list');
+            
+            if (orders.length === 0) {
+                container.innerHTML = '<p style="text-align:center;color:#6c757d;font-size:1.2rem;">🎉 لا توجد طلبات واردة حالياً</p>';
+                return;
+            }
+            
+            container.innerHTML = orders.map(order => `
+                <div class="order-item">
+                    <h4>🆕 طلب جديد #${order.id}</h4>
+                    <p><strong>⏰ ${order.timestamp}</strong></p>
+                    <p><strong>💰 الإجمالي: ${order.total} ريال</strong></p>
+                    <div style="background:white;padding:1rem;border-radius:8px;margin:1rem 0;">
+                        <pre style="color:#495057;font-family:monospace;white-space:pre-wrap;">${order.details}</pre>
+                    </div>
+                    <div>
+                        <button onclick="approveOrder(${order.id})" style="background:#28a745;color:white;border:none;padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;margin-left:0.5rem;">
+                            ✅ موافقة وإرسال لأمازون
+                        </button>
+                        <button onclick="rejectOrder(${order.id})" style="background:#dc3545;color:white;border:none;padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;">
+                            ❌ رفض
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function approveOrder(orderId) {
+            const orders = JSON.parse(localStorage.getItem('pendingOrders') || '[]');
+            const orderIndex = orders.findIndex(o => o.id == orderId);
+            orders[orderIndex].status = 'approved';
+            localStorage.setItem('pendingOrders', JSON.stringify(orders));
+            
+            showNotification('✅ تمت الموافقة! سيتم إرسال رابط أمازون للعميل');
+            loadAdminOrders();
+        }
+
+        function rejectOrder(orderId) {
+            if (confirm('هل أنت متأكد من رفض الطلب؟')) {
+                let orders = JSON.parse(localStorage.getItem('pendingOrders') || '[]');
+                orders = orders.filter(o => o.id != orderId);
+                localStorage.setItem('pendingOrders', JSON.stringify(orders));
+                loadAdminOrders();
+                document.getElementById('total-orders').textContent = orders.length;
+                showNotification('❌ تم رفض الطلب');
+            }
+        }
+
+        // ربط أمازون
+        function saveAmazonLink() {
+            const url = document.getElementById('amazon-affiliate-url').value;
+            if (url) {
+                localStorage.setItem('amazonAffiliateUrl', url);
+                showNotification('💾 تم حفظ رابط أمازون بنجاح!');
+            } else {
+                showNotification('❌ يرجى إدخال رابط أمازون');
+            }
+        }
+
+        // التمرير للمنتجات
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // تشغيل الموقع
+        window.onload = function() {
+            loadData();
+            
+            // إغلاق النوافذ عند الضغط خارجها
+            window.onclick = function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
